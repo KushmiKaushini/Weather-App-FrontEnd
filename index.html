@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time weather dashboard with dynamic weather data from OpenWeatherMap API">
+    <title>Weather Dashboard - Real-Time Weather Data</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="weather-default">
+    
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="header">
+            <h1 class="app-title">
+                <span class="icon">🌤️</span>
+                Weather Dashboard
+            </h1>
+            <p class="app-subtitle">Real-time weather information at your fingertips</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    class="search-input" 
+                    placeholder="Enter city name (e.g., London, Tokyo, New York)"
+                    autocomplete="off"
+                    aria-label="City name input"
+                >
+                <button 
+                    id="searchBtn" 
+                    class="search-btn"
+                    aria-label="Search weather"
+                >
+                    <span class="btn-text">Search</span>
+                    <span class="btn-icon">🔍</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Message Container -->
+        <div id="errorContainer" class="error-container hidden" role="alert">
+            <span class="error-icon">⚠️</span>
+            <p id="errorMessage" class="error-message"></p>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-container hidden">
+            <div class="spinner"></div>
+            <p class="loading-text">Fetching weather data...</p>
+        </div>
+
+        <!-- Weather Display Container -->
+        <section id="weatherDisplay" class="weather-display hidden">
+            
+            <!-- Main Weather Info -->
+            <div class="weather-main">
+                <div class="location-info">
+                    <h2 id="cityName" class="city-name">City Name</h2>
+                    <p id="currentDate" class="current-date">Date</p>
+                </div>
+                
+                <div class="temperature-container">
+                    <div class="temp-display">
+                        <span id="temperature" class="temperature">--</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div id="weatherIcon" class="weather-icon">☀️</div>
+                </div>
+                
+                <p id="weatherDescription" class="weather-description">Clear Sky</p>
+                <p id="feelsLike" class="feels-like">Feels like --°C</p>
+            </div>
+
+            <!-- Weather Details Grid -->
+            <div class="weather-details">
+                <div class="detail-card">
+                    <div class="detail-icon">💧</div>
+                    <div class="detail-content">
+                        <p class="detail-label">Humidity</p>
+                        <p id="humidity" class="detail-value">--%</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">💨</div>
+                    <div class="detail-content">
+                        <p class="detail-label">Wind Speed</p>
+                        <p id="windSpeed" class="detail-value">-- km/h</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">🌡️</div>
+                    <div class="detail-content">
+                        <p class="detail-label">Pressure</p>
+                        <p id="pressure" class="detail-value">-- hPa</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">👁️</div>
+                    <div class="detail-content">
+                        <p class="detail-label">Visibility</p>
+                        <p id="visibility" class="detail-value">-- km</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap API</a></p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
